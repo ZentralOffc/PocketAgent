@@ -1,0 +1,36 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['pocketagent-app.zip']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Bersihkan sisa proyek lama
+        run: find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name pocketagent-app.zip -exec rm -rf {} +
+      - name: Buka zip
+        run: unzip -o pocketagent-app.zip
+      - name: Unit test
+        continue-on-error: true
+        run: gradle :app:testDebugUnitTest --console=plain
+      - name: Build APK debug
+        run: gradle :app:assembleDebug --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketagent-apk
+          path: app/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-report
+          path: app/build/reports/tests/
+          if-no-files-found: ignore
