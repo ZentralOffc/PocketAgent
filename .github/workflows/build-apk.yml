@@ -1,5 +1,6 @@
 # Upload PocketAgent.zip to the repository root (web UI: Add file > Upload files).
-# This workflow unpacks it into the repo, commits under YOUR account (not a bot), then builds a debug APK.
+# Uploading the zip only unpacks it and commits under YOUR account (not a bot). It does not build.
+# To build the APK: Actions > Build from zip > Run workflow.
 name: Build from zip
 
 on:
@@ -16,9 +17,8 @@ concurrency:
 
 jobs:
   extract:
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,23 +43,20 @@ jobs:
           rm -f PocketAgent.zip
 
       - name: Commit as the repository owner
-        id: commit
         run: |
           set -e
           git config user.name "${{ github.actor }}"
           git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing to commit"
           else
             git commit -m "Update project from PocketAgent.zip"
             git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
   build:
-    needs: extract
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
