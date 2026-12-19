@@ -1,5 +1,6 @@
 package app.pocketagent.ui.screens
 
+import app.pocketagent.backend.q as pocketQ
 import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -100,7 +101,7 @@ class TerminalVm(private val app: Application) : AndroidViewModel(app) {
         job = viewModelScope.launch {
             try {
                 g.ensureWorkspace()
-                val r = g.backend().run("cd ${app.pocketagent.backend.q(g.store.workspace)} && $cmd", "~", 600_000)
+                val r = g.backend().run("cd ${pocketQ(g.store.workspace)} && $cmd", "~", 600_000)
                 e.stdout = r.stdout.takeLast(PER_RESULT)
                 e.stderr = r.stderr.takeLast(PER_RESULT)
                 if (r.truncated) e.note = app.getString(R.string.terminal_truncated)
