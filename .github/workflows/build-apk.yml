@@ -1,3 +1,4 @@
+# Upload PocketAgent.zip to the repository root (web UI: Add file > Upload files).
 # This workflow unpacks it into the repo, commits under YOUR account (not a bot), then builds a debug APK.
 name: Build from zip
 
@@ -15,7 +16,7 @@ concurrency:
 
 jobs:
   extract:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
@@ -59,7 +60,7 @@ jobs:
 
   build:
     needs: extract
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,14 +71,15 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
 
       - name: Build debug APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           if [ -x ./gradlew ]; then ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
 
       - uses: actions/upload-artifact@v4
