@@ -110,4 +110,5 @@
     <string name="github_code_unreadable">Kode tidak terbaca. Coba lagi.</string>
     <string name="github_copy_then_approve">Salin kode, lalu setujui di browser.</string>
     <string name="github_timeout">Waktu habis. Mulai ulang.</string>
+    <string name="github_log_tail">Keluaran gh:\n%1$s</string>
 </resources>

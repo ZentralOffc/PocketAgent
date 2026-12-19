@@ -180,7 +180,11 @@ class GithubVm(app: Application) : AndroidViewModel(app) {
                 if (!a.installGh()) { message = app.str(R.string.github_install_failed); busy = false; return@launch }
             }
             val c = a.begin()
-            if (c == null) { message = app.str(R.string.github_code_unreadable); busy = false; return@launch }
+            if (c == null) {
+                val tail = a.lastLog()
+                message = app.str(R.string.github_code_unreadable) + if (tail.isNotBlank()) "\n" + app.str(R.string.github_log_tail, tail) else ""
+                busy = false; return@launch
+            }
             code = c; message = app.str(R.string.github_copy_then_approve)
             onOpenBrowser()
             val who = a.awaitLogin()

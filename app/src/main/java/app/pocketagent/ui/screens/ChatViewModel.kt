@@ -349,12 +349,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         is ToolCall.GitCommitAndPush -> s(if (c.push) R.string.chat_desc_git_push else R.string.chat_desc_git)
     }
 
-    /** Hides the <tool_call> block (and a half-streamed opening tag) from the chat text. */
-    private fun visible(t: String): String {
-        val i = t.indexOf("<tool_call")
-        val cut = if (i >= 0) t.substring(0, i) else t.replace(Regex("<t[a-z_]*$"), "")
-        return cut.trim()
-    }
+    /** Hides tool-call markup (either style) and a half-streamed opening tag from the chat text. */
+    private fun visible(t: String): String = app.pocketagent.agent.XmlToolParser.visiblePart(t)
 
     private fun friendly(msg: String) =
         if (msg.contains("HTTP 401")) s(R.string.chat_err_auth) else s(R.string.chat_err_call, msg)
