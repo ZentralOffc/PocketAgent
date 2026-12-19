@@ -20,6 +20,9 @@ class AppGraph(ctx: Context) {
     val store = SettingsStore(ctx)
     val router = ProviderRouter({ store.allProviders(vault::has) }, vault::get)
     val termux = TermuxLocalBackend(ctx)
+    /** Chat shown in the Agent tab. Null means a fresh, unsaved chat. */
+    var activeChatId by androidx.compose.runtime.mutableStateOf<String?>(null)
+    val chats = app.pocketagent.data.ChatStore(ctx)
     var themeMode by androidx.compose.runtime.mutableStateOf(store.themeMode)
         private set
     fun setTheme(mode: String) { store.themeMode = mode; themeMode = mode }

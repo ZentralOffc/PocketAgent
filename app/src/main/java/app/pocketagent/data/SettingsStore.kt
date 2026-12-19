@@ -34,26 +34,44 @@ class SettingsStore(ctx: Context) {
     fun setEnabled(id: String, on: Boolean) = p.edit().putBoolean("on:$id", on).apply()
 
     fun models(id: String): List<String> {
-        val raw = p.getString("models:$id", null)
-            ?: return if (id == "deepseek") listOf("deepseek-chat", "deepseek-reasoner") else emptyList()
+        val raw = p.getString("models:$id", null) ?: return emptyList()
         return JSONArray(raw).let { a -> (0 until a.length()).map(a::getString) }
     }
     fun setModels(id: String, models: List<String>) = p.edit().putString("models:$id", JSONArray(models).toString()).apply()
 
-    /** Built-in plus custom, with enabled flag and model list resolved. */
+    /** Built-in provider ids the user has added. A fresh install has none. */
+    var addedIds: Set<String>
+        get() = p.getStringSet("added", emptySet()) ?: emptySet()
+        set(v) = p.edit().putStringSet("added", v).apply()
+    fun addProvider(id: String) { addedIds = addedIds + id }
+    /** Removes the provider and its model list. The caller wipes the key from the vault. */
+    fun removeProvider(id: String) {
+        addedIds = addedIds - id
+        saveCustom(custom().filterNot { it.id == id })
+        p.edit().remove("models:$id").remove("on:$id").apply()
+        if (planner?.providerId == id) planner = null
+        if (executor?.providerId == id) executor = null
+        favorites = favorites.filterNot { it.startsWith("$id|") }.toSet()
+    }
+
+    /** Added built-ins plus custom, with enabled flag and model list resolved. */
     fun allProviders(hasKey: (String) -> Boolean): List<ProviderConfig> =
-        ProviderRouter.BuiltIn.map { it.copy(enabled = isEnabled(it.id, hasKey(it.id)), models = models(it.id)) } +
+        ProviderRouter.BuiltIn.filter { it.id in addedIds }
+            .map { it.copy(enabled = isEnabled(it.id, hasKey(it.id)), models = models(it.id)) } +
             custom().map { it.copy(enabled = isEnabled(it.id, true), models = models(it.id)) }
 
     // ---- roles ----
-    var planner: ModelRef
-        get() = ref("planner") ?: ModelRef("deepseek", "deepseek-reasoner")
+    /** Null until the user picks a model. Nothing is preselected. */
+    var planner: ModelRef?
+        get() = ref("planner")
         set(v) = setRef("planner", v)
-    var executor: ModelRef
-        get() = ref("executor") ?: ModelRef("deepseek", "deepseek-chat")
+    var executor: ModelRef?
+        get() = ref("executor")
         set(v) = setRef("executor", v)
     private fun ref(k: String) = p.getString("role:$k", null)?.split("|", limit = 2)?.takeIf { it.size == 2 }?.let { ModelRef(it[0], it[1]) }
-    private fun setRef(k: String, v: ModelRef) = p.edit().putString("role:$k", "${v.providerId}|${v.model}").apply()
+    private fun setRef(k: String, v: ModelRef?) = p.edit().apply {
+        if (v == null) remove("role:$k") else putString("role:$k", "${v.providerId}|${v.model}")
+    }.apply()
 
     var favorites: Set<String>
         get() = p.getStringSet("favs", emptySet()) ?: emptySet()
@@ -81,10 +99,15 @@ class SettingsStore(ctx: Context) {
         get() = p.getString("knownHosts", "") ?: ""
         set(v) = p.edit().putString("knownHosts", v).apply()
 
-    /** "light" (default), "dark" or "system". */
+    /** "system" (default), "light" or "dark". */
     var themeMode: String
-        get() = p.getString("theme", "light") ?: "light"
+        get() = p.getString("theme", "system") ?: "system"
         set(v) = p.edit().putString("theme", v).apply()
+
+    /** "system" (default), "en" or "in". Applied in MainActivity.attachBaseContext. */
+    var language: String
+        get() = p.getString("lang", "system") ?: "system"
+        set(v) = p.edit().putString("lang", v).apply()
 
     // ---- github ----
     var githubLogin: String?

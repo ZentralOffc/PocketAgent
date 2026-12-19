@@ -18,6 +18,8 @@ import app.pocketagent.ui.theme.Pa
 import app.pocketagent.ui.theme.PocketAgentTheme
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) = super.attachBaseContext(LocaleHelper.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_default_project">project</string>
+    <string name="chat_untitled">New chat</string>
+    <string name="chat_open_chats">Chat list</string>
+    <string name="chat_new_chat">New chat</string>
+    <string name="chat_attach">Attach photo, video or file</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_stop">Stop</string>
+    <string name="chat_placeholder">Ask the agent to do something</string>
+    <string name="chat_thinking">Agent is working</string>
+    <string name="chat_remove_attachment">Remove %1$s</string>
+    <string name="chat_model_change">Change model</string>
+
+    <string name="chat_empty_no_provider_title">Add a provider first</string>
+    <string name="chat_empty_no_provider_body">The agent needs a model provider and your own API key before it can answer.</string>
+    <string name="chat_empty_add_provider">Add provider</string>
+    <string name="chat_empty_pick_title">Choose a model</string>
+    <string name="chat_empty_pick_body">Pick the model that plans and the one that runs the steps.</string>
+    <string name="chat_empty_pick_action">Choose model</string>
+    <string name="chat_empty_ready_title">What should the agent work on?</string>
+    <string name="chat_empty_ready_body">The agent works in the folder %1$s.</string>
+    <string name="chat_idea_1">Explain the structure of this project</string>
+    <string name="chat_idea_2">Run the tests and fix what fails</string>
+    <string name="chat_idea_3">Write a README for this project</string>
+
+    <string name="chat_step_done">Done: %1$s</string>
+    <string name="chat_step_failed">Failed: %1$s</string>
+    <string name="chat_step_denied">Denied: %1$s</string>
+    <string name="chat_step_switched">Switched from %1$s to %2$s</string>
+    <string name="chat_step_writing">Writing %1$s</string>
+    <string name="chat_step_running">Running: %1$s</string>
+    <string name="chat_desc_read">read %1$s</string>
+    <string name="chat_desc_edit">edit %1$s</string>
+    <string name="chat_desc_write">write %1$s</string>
+    <string name="chat_desc_list">list files</string>
+    <string name="chat_desc_skill">load skill %1$s</string>
+    <string name="chat_desc_git">git commit</string>
+    <string name="chat_desc_git_push">git commit and push</string>
+
+    <string name="chat_diff_applied">Applied</string>
+    <string name="chat_approval_session_title">Allow the agent to change the project?</string>
+    <string name="chat_approval_cmd_title">Allow this command?</string>
+    <string name="chat_approval_production">This is a production server.</string>
+    <string name="chat_approval_deny">Deny</string>
+    <string name="chat_approval_allow_once">Allow once</string>
+    <string name="chat_approval_allow_session">Allow for this session</string>
+
+    <string name="chat_err_auth">API key rejected. Check the key under Settings, Providers.</string>
+    <string name="chat_err_call">Could not call the model. %1$s</string>
+    <string name="chat_upload_too_large">%1$s is larger than 20 MB.</string>
+    <string name="chat_upload_read_failed">Could not read %1$s.</string>
+    <string name="chat_upload_failed">Could not send %1$s to the workspace. Check that the environment is connected.</string>
+
+    <string name="chat_pick_title">Choose model</string>
+    <string name="chat_pick_planner">Planner</string>
+    <string name="chat_pick_executor">Executor</string>
+    <string name="chat_pick_planner_hint">Designs the plan and fixes failures.</string>
+    <string name="chat_pick_executor_hint">Carries out routine steps.</string>
+    <string name="chat_pick_none">No model chosen</string>
+    <string name="chat_pick_favorites">Favorites</string>
+    <string name="chat_pick_in_use">In use</string>
+    <string name="chat_pick_fav_add">Add to favorites</string>
+    <string name="chat_pick_fav_remove">Remove from favorites</string>
+    <string name="chat_pick_empty">No models yet. Add a provider and fetch its model list.</string>
+    <string name="chat_pick_add_provider">Open providers</string>
+
+    <string name="chat_attach_title">Attach</string>
+    <string name="chat_attach_photo">Photo</string>
+    <string name="chat_attach_photo_sub">From the gallery</string>
+    <string name="chat_attach_video">Video</string>
+    <string name="chat_attach_video_sub">From the gallery</string>
+    <string name="chat_attach_file">File</string>
+    <string name="chat_attach_file_sub">Logs, code, PDF, zip and more</string>
+    <string name="chat_attach_camera">Camera</string>
+    <string name="chat_attach_camera_sub">Take a photo now</string>
+
+    <string name="chat_list_title">Chats</string>
+    <string name="chat_list_empty_title">No chats yet</string>
+    <string name="chat_list_empty_body">Your conversations with the agent appear here.</string>
+    <string name="chat_list_opened">Open</string>
+    <string name="chat_list_more">More options</string>
+    <string name="chat_list_rename">Rename</string>
+    <string name="chat_list_rename_label">Title</string>
+    <string name="chat_list_delete">Delete</string>
+    <string name="chat_list_delete_title">Delete this chat?</string>
+    <string name="chat_list_delete_body">%1$s will be removed from this phone. This cannot be undone.</string>
+    <string name="chat_time_now">Now</string>
+    <string name="chat_time_min">%1$d min ago</string>
+    <string name="chat_time_hour">%1$d h ago</string>
+    <string name="chat_time_yesterday">Yesterday</string>
+</resources>

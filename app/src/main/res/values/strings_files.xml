@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_refresh">Refresh</string>
+    <string name="files_clean">No uncommitted changes</string>
+    <string name="files_changed">%1$d changed files</string>
+    <string name="files_commit">Commit</string>
+    <string name="files_commit_prompt">Review my uncommitted changes and commit them with a clear message.</string>
+    <string name="files_err_title">Cannot read the project folder</string>
+    <string name="files_err_hint">Check that Termux is running and the folder exists in Settings, Execution environment.</string>
+    <string name="files_empty_title">This folder is empty</string>
+    <string name="files_empty_body">Ask the agent to create something, or open another folder.</string>
+    <string name="files_edit">Edit</string>
+    <string name="files_ask_agent">Ask agent</string>
+    <string name="files_saving">Saving</string>
+    <string name="files_cannot_show">Cannot show this file</string>
+    <string name="files_lines_selected">Lines %1$d to %2$d selected</string>
+    <string name="files_ask_selection">Ask agent about selection</string>
+    <string name="files_clipped">Showing the first part of this file only.</string>
+    <string name="files_err_read">Could not read the file.</string>
+    <string name="files_too_big">This file is too large to open (%1$d KB).</string>
+    <string name="files_binary">This is a binary file.</string>
+    <string name="files_err_open">Could not open the file: %1$s</string>
+    <string name="files_err_save">Could not save the file: %1$s</string>
+    <string name="files_ask_file">Look at %1$s and tell me what it does.</string>
+    <string name="files_ask_lines">In %1$s, lines %2$d to %3$d:\n\n%4$s\n\nExplain this part.</string>
+
+    <string name="preview_start_prompt">Start the dev server for this project so it is reachable at %1$s, then tell me when it is running.</string>
+    <string name="preview_failed_load">The page failed to load.</string>
+    <string name="preview_reload">Reload</string>
+    <string name="preview_nothing_title">Nothing is running here</string>
+    <string name="preview_nothing_body">No server answers at %1$s. Ask the agent to start one.</string>
+    <string name="preview_ask_start">Ask agent to start it</string>
+    <string name="preview_http_note">Only plain http addresses on this phone are shown here.</string>
+    <string name="preview_console">Console</string>
+    <string name="preview_console_clear">No errors</string>
+    <string name="preview_console_counts">%1$d errors, %2$d warnings</string>
+    <string name="preview_send_prompt">The page at %1$s logs these console errors. Find the cause and fix it.</string>
+    <string name="preview_send">Send to agent</string>
+
+    <string name="terminal_cancelled">Cancelled</string>
+    <string name="terminal_empty">Run a command in your project folder. Output appears here.</string>
+    <string name="terminal_exit">exit %1$d</string>
+    <string name="terminal_failed">The command failed to start.</string>
+    <string name="terminal_hint">command</string>
+    <string name="terminal_key_ctrl">Control key</string>
+    <string name="terminal_key_esc">Clear input</string>
+    <string name="terminal_key_next">Next command</string>
+    <string name="terminal_key_prev">Previous command</string>
+    <string name="terminal_key_tab">Insert indent</string>
+    <string name="terminal_run">Run</string>
+    <string name="terminal_running">running</string>
+    <string name="terminal_stop">Stop</string>
+    <string name="terminal_truncated">Output was cut to fit.</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_refresh">Muat ulang</string>
+    <string name="files_clean">Tidak ada perubahan</string>
+    <string name="files_changed">%1$d berkas berubah</string>
+    <string name="files_commit">Commit</string>
+    <string name="files_commit_prompt">Periksa perubahan yang belum di-commit, lalu commit dengan pesan yang jelas.</string>
+    <string name="files_err_title">Folder proyek tidak bisa dibaca</string>
+    <string name="files_err_hint">Pastikan Termux berjalan dan folder ada di Setelan, Lingkungan eksekusi.</string>
+    <string name="files_empty_title">Folder ini kosong</string>
+    <string name="files_empty_body">Minta agent membuat sesuatu, atau buka folder lain.</string>
+    <string name="files_edit">Ubah</string>
+    <string name="files_ask_agent">Tanya agent</string>
+    <string name="files_saving">Menyimpan</string>
+    <string name="files_cannot_show">Berkas ini tidak bisa ditampilkan</string>
+    <string name="files_lines_selected">Baris %1$d sampai %2$d dipilih</string>
+    <string name="files_ask_selection">Tanya agent soal pilihan ini</string>
+    <string name="files_clipped">Hanya bagian awal berkas yang ditampilkan.</string>
+    <string name="files_err_read">Berkas tidak bisa dibaca.</string>
+    <string name="files_too_big">Berkas terlalu besar untuk dibuka (%1$d KB).</string>
+    <string name="files_binary">Ini berkas biner.</string>
+    <string name="files_err_open">Berkas gagal dibuka: %1$s</string>
+    <string name="files_err_save">Berkas gagal disimpan: %1$s</string>
+    <string name="files_ask_file">Lihat %1$s dan jelaskan fungsinya.</string>
+    <string name="files_ask_lines">Di %1$s, baris %2$d sampai %3$d:\n\n%4$s\n\nJelaskan bagian ini.</string>
+
+    <string name="preview_start_prompt">Jalankan dev server proyek ini supaya bisa dibuka di %1$s, lalu kabari saya kalau sudah jalan.</string>
+    <string name="preview_failed_load">Halaman gagal dimuat.</string>
+    <string name="preview_reload">Muat ulang</string>
+    <string name="preview_nothing_title">Belum ada yang berjalan di sini</string>
+    <string name="preview_nothing_body">Tidak ada server yang menjawab di %1$s. Minta agent menjalankannya.</string>
+    <string name="preview_ask_start">Minta agent menjalankan</string>
+    <string name="preview_http_note">Hanya alamat http biasa di ponsel ini yang ditampilkan.</string>
+    <string name="preview_console">Konsol</string>
+    <string name="preview_console_clear">Tidak ada error</string>
+    <string name="preview_console_counts">%1$d error, %2$d peringatan</string>
+    <string name="preview_send_prompt">Halaman di %1$s mencatat error konsol berikut. Cari penyebabnya lalu perbaiki.</string>
+    <string name="preview_send">Kirim ke agent</string>
+
+    <string name="terminal_cancelled">Dibatalkan</string>
+    <string name="terminal_empty">Jalankan perintah di folder proyek. Hasilnya muncul di sini.</string>
+    <string name="terminal_exit">exit %1$d</string>
+    <string name="terminal_failed">Perintah gagal dijalankan.</string>
+    <string name="terminal_hint">perintah</string>
+    <string name="terminal_key_ctrl">Tombol Ctrl</string>
+    <string name="terminal_key_esc">Hapus isian</string>
+    <string name="terminal_key_next">Perintah berikutnya</string>
+    <string name="terminal_key_prev">Perintah sebelumnya</string>
+    <string name="terminal_key_tab">Sisipkan indentasi</string>
+    <string name="terminal_run">Jalankan</string>
+    <string name="terminal_running">berjalan</string>
+    <string name="terminal_stop">Hentikan</string>
+    <string name="terminal_truncated">Keluaran dipotong agar muat.</string>
+</resources>

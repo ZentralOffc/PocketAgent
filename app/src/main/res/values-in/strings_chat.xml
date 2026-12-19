@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_default_project">proyek</string>
+    <string name="chat_untitled">Obrolan baru</string>
+    <string name="chat_open_chats">Daftar obrolan</string>
+    <string name="chat_new_chat">Obrolan baru</string>
+    <string name="chat_attach">Lampirkan foto, video, atau berkas</string>
+    <string name="chat_send">Kirim</string>
+    <string name="chat_stop">Hentikan</string>
+    <string name="chat_placeholder">Minta agent mengerjakan sesuatu</string>
+    <string name="chat_thinking">Agent sedang bekerja</string>
+    <string name="chat_remove_attachment">Hapus %1$s</string>
+    <string name="chat_model_change">Ganti model</string>
+
+    <string name="chat_empty_no_provider_title">Pasang provider dulu</string>
+    <string name="chat_empty_no_provider_body">Agent butuh provider model dan kunci API milikmu sebelum bisa menjawab.</string>
+    <string name="chat_empty_add_provider">Tambah provider</string>
+    <string name="chat_empty_pick_title">Pilih model</string>
+    <string name="chat_empty_pick_body">Pilih model yang merancang dan model yang mengerjakan langkahnya.</string>
+    <string name="chat_empty_pick_action">Pilih model</string>
+    <string name="chat_empty_ready_title">Mau mengerjakan apa?</string>
+    <string name="chat_empty_ready_body">Agent bekerja di folder %1$s.</string>
+    <string name="chat_idea_1">Jelaskan struktur proyek ini</string>
+    <string name="chat_idea_2">Jalankan tes dan perbaiki yang gagal</string>
+    <string name="chat_idea_3">Tulis README untuk proyek ini</string>
+
+    <string name="chat_step_done">Selesai: %1$s</string>
+    <string name="chat_step_failed">Gagal: %1$s</string>
+    <string name="chat_step_denied">Ditolak: %1$s</string>
+    <string name="chat_step_switched">Beralih dari %1$s ke %2$s</string>
+    <string name="chat_step_writing">Menulis %1$s</string>
+    <string name="chat_step_running">Menjalankan: %1$s</string>
+    <string name="chat_desc_read">baca %1$s</string>
+    <string name="chat_desc_edit">ubah %1$s</string>
+    <string name="chat_desc_write">tulis %1$s</string>
+    <string name="chat_desc_list">daftar berkas</string>
+    <string name="chat_desc_skill">muat skill %1$s</string>
+    <string name="chat_desc_git">git commit</string>
+    <string name="chat_desc_git_push">git commit dan push</string>
+
+    <string name="chat_diff_applied">Diterapkan</string>
+    <string name="chat_approval_session_title">Izinkan agent mengubah proyek?</string>
+    <string name="chat_approval_cmd_title">Izinkan perintah ini?</string>
+    <string name="chat_approval_production">Ini server produksi.</string>
+    <string name="chat_approval_deny">Tolak</string>
+    <string name="chat_approval_allow_once">Izinkan sekali</string>
+    <string name="chat_approval_allow_session">Izinkan untuk sesi ini</string>
+
+    <string name="chat_err_auth">Kunci API ditolak. Periksa kunci di Setelan, Provider.</string>
+    <string name="chat_err_call">Gagal memanggil model. %1$s</string>
+    <string name="chat_upload_too_large">%1$s lebih besar dari 20 MB.</string>
+    <string name="chat_upload_read_failed">Tidak bisa membaca %1$s.</string>
+    <string name="chat_upload_failed">Gagal mengirim %1$s ke folder kerja. Pastikan lingkungan eksekusi tersambung.</string>
+
+    <string name="chat_pick_title">Pilih model</string>
+    <string name="chat_pick_planner">Planner</string>
+    <string name="chat_pick_executor">Executor</string>
+    <string name="chat_pick_planner_hint">Merancang rencana dan memperbaiki kegagalan.</string>
+    <string name="chat_pick_executor_hint">Mengerjakan langkah rutin.</string>
+    <string name="chat_pick_none">Belum ada model</string>
+    <string name="chat_pick_favorites">Favorit</string>
+    <string name="chat_pick_in_use">Dipakai</string>
+    <string name="chat_pick_fav_add">Tambah ke favorit</string>
+    <string name="chat_pick_fav_remove">Hapus dari favorit</string>
+    <string name="chat_pick_empty">Belum ada model. Tambah provider lalu ambil daftar modelnya.</string>
+    <string name="chat_pick_add_provider">Buka provider</string>
+
+    <string name="chat_attach_title">Lampirkan</string>
+    <string name="chat_attach_photo">Foto</string>
+    <string name="chat_attach_photo_sub">Dari galeri</string>
+    <string name="chat_attach_video">Video</string>
+    <string name="chat_attach_video_sub">Dari galeri</string>
+    <string name="chat_attach_file">Berkas</string>
+    <string name="chat_attach_file_sub">Log, kode, PDF, zip, dan lainnya</string>
+    <string name="chat_attach_camera">Kamera</string>
+    <string name="chat_attach_camera_sub">Ambil foto sekarang</string>
+
+    <string name="chat_list_title">Obrolan</string>
+    <string name="chat_list_empty_title">Belum ada obrolan</string>
+    <string name="chat_list_empty_body">Percakapanmu dengan agent muncul di sini.</string>
+    <string name="chat_list_opened">Dibuka</string>
+    <string name="chat_list_more">Opsi lain</string>
+    <string name="chat_list_rename">Ganti nama</string>
+    <string name="chat_list_rename_label">Judul</string>
+    <string name="chat_list_delete">Hapus</string>
+    <string name="chat_list_delete_title">Hapus obrolan ini?</string>
+    <string name="chat_list_delete_body">%1$s akan dihapus dari ponsel ini. Tindakan ini tidak bisa dibatalkan.</string>
+    <string name="chat_time_now">Baru saja</string>
+    <string name="chat_time_min">%1$d mnt lalu</string>
+    <string name="chat_time_hour">%1$d jam lalu</string>
+    <string name="chat_time_yesterday">Kemarin</string>
+</resources>

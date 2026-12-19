@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_group_connection">Connection</string>
+    <string name="settings_environment">Execution environment</string>
+    <string name="settings_providers">Providers and models</string>
+    <string name="settings_providers_none">None added</string>
+    <plurals name="settings_providers_count">
+        <item quantity="one">%d provider</item>
+        <item quantity="other">%d providers</item>
+    </plurals>
+    <string name="settings_github">GitHub</string>
+    <string name="settings_github_out">Not signed in</string>
+    <string name="settings_group_agent">Agent</string>
+    <string name="settings_permissions">Command permissions</string>
+    <string name="settings_soon">Coming soon</string>
+    <string name="settings_skills">Skills</string>
+    <string name="settings_skills_hint">Add from a link or a zip file</string>
+    <string name="settings_group_appearance">Appearance</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_group_language">Language</string>
+    <string name="settings_lang_system">System</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_lang_in">Indonesia</string>
+    <string name="settings_group_about">About</string>
+    <string name="settings_license">License</string>
+    <string name="settings_license_value">Apache-2.0</string>
+    <string name="settings_creator">Created by</string>
+    <string name="settings_creator_value">ZentralOffc</string>
+    <string name="settings_version">Version</string>
+
+    <!-- Providers -->
+    <string name="provider_list_title">Providers and models</string>
+    <string name="provider_empty_title">No providers yet</string>
+    <string name="provider_empty_body">Add a provider with your own API key so the agent can work. Keys are encrypted on this device and only sent to the provider you choose.</string>
+    <string name="provider_add">Add provider</string>
+    <plurals name="provider_models_count">
+        <item quantity="one">%d model</item>
+        <item quantity="other">%d models</item>
+    </plurals>
+    <string name="provider_no_models">No models selected</string>
+    <string name="provider_no_key">No key</string>
+    <string name="provider_roles_title">Models in use</string>
+    <string name="provider_role_planner">Planner</string>
+    <string name="provider_role_planner_hint">Plans the steps and fixes failures</string>
+    <string name="provider_role_executor">Executor</string>
+    <string name="provider_role_executor_hint">Runs the steps one by one</string>
+    <string name="provider_role_none">Add a provider first</string>
+    <string name="provider_role_pick">Choose a model</string>
+    <string name="provider_role_sheet_title">Choose a model for %s</string>
+    <string name="provider_role_sheet_empty">No models yet. Open a provider and add models.</string>
+    <string name="provider_enabled_desc">%s enabled</string>
+
+    <string name="provider_picker_title">Add provider</string>
+    <string name="provider_picker_intro">Choose a provider, then paste the API key from your account.</string>
+    <string name="provider_hint_gemini">Key from Google AI Studio</string>
+    <string name="provider_hint_openai">Key from OpenAI Platform</string>
+    <string name="provider_hint_deepseek">Key from DeepSeek Platform</string>
+    <string name="provider_hint_openrouter">One key for many models</string>
+    <string name="provider_custom_name">Custom provider</string>
+    <string name="provider_hint_custom">Your own API address and format</string>
+    <string name="provider_picker_all_added">All built-in providers are added.</string>
+
+    <string name="provider_form_new">New provider</string>
+    <string name="provider_form_edit">Edit provider</string>
+    <string name="provider_field_name">Name</string>
+    <string name="provider_field_name_ph">My provider</string>
+    <string name="provider_field_url">Base URL</string>
+    <string name="provider_field_url_ph">https://api.example.com/v1</string>
+    <string name="provider_field_format">API format</string>
+    <string name="provider_format_openai">OpenAI-compatible</string>
+    <string name="provider_format_gemini">Gemini</string>
+    <string name="provider_format_anthropic">Anthropic</string>
+    <string name="provider_field_key">API key</string>
+    <string name="provider_field_key_ph">Paste your key</string>
+    <string name="provider_key_stored">A key is stored. Leave empty to keep it.</string>
+    <string name="provider_key_private">Encrypted on this device. Sent only to this provider.</string>
+    <string name="provider_models">Models</string>
+    <string name="provider_models_fetch">Fetch models</string>
+    <string name="provider_models_fetching">Fetching</string>
+    <string name="provider_models_manual">Add a model id</string>
+    <string name="provider_models_manual_ph">model-id</string>
+    <string name="provider_models_add">Add</string>
+    <string name="provider_models_remove">Remove %s</string>
+    <string name="provider_models_available">Found on the provider. Tap to add.</string>
+    <string name="provider_connected">Connected, %d models found</string>
+    <string name="provider_fetch_failed">Failed: %s. Check the URL and the key.</string>
+    <string name="provider_err_url_first">Enter the base URL first.</string>
+    <string name="provider_err_name">Enter a name.</string>
+    <string name="provider_err_url">The base URL must start with http:// or https://.</string>
+    <string name="provider_err_key">Paste an API key.</string>
+    <string name="provider_err_format">This API format is not supported yet. Choose OpenAI-compatible.</string>
+    <string name="provider_save">Save provider</string>
+    <string name="provider_remove">Remove provider</string>
+    <string name="provider_remove_title">Remove this provider?</string>
+    <string name="provider_remove_body">The stored key and the model list are deleted from this device.</string>
+
+    <!-- GitHub -->
+    <string name="github_title">GitHub account</string>
+    <string name="github_signed_in">Signed in as %s</string>
+    <string name="github_signed_in_hint">git push uses the token from gh. gh keeps the token in Termux, not PocketAgent.</string>
+    <string name="github_signed_out">Not signed in. Sign in with GitHub CLI using a one-time code.</string>
+    <string name="github_code_label">Verification code</string>
+    <string name="github_copy_code">Copy code</string>
+    <string name="github_open">Open GitHub</string>
+    <string name="github_sign_in">Sign in with GitHub</string>
+    <string name="github_waiting">Waiting for approval</string>
+    <string name="github_trailer">A Co-authored-by trailer is added to every agent commit and cannot be turned off.</string>
+    <string name="github_no_gh">GitHub CLI (gh) is not installed.</string>
+    <string name="github_installing">Installing gh</string>
+    <string name="github_install_failed">Could not install gh. Install it manually: pkg install gh</string>
+    <string name="github_code_unreadable">Could not read the code. Try again.</string>
+    <string name="github_copy_then_approve">Copy the code, then approve it in the browser.</string>
+    <string name="github_timeout">Timed out. Start again.</string>
+</resources>
