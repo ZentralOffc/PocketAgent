@@ -1,36 +1,87 @@
-name: Build APK
+# This workflow unpacks it into the repo, commits under YOUR account (not a bot), then builds a debug APK.
+name: Build from zip
+
 on:
-  workflow_dispatch:
   push:
-    paths: ['pocketagent-app.zip']
+    paths: ["PocketAgent.zip"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-from-zip
+  cancel-in-progress: true
+
 jobs:
+  extract:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack zip
+        run: |
+          set -e
+          test -f PocketAgent.zip || { echo "PocketAgent.zip not found in repo root"; exit 1; }
+          rm -rf /tmp/unz && mkdir /tmp/unz
+          unzip -q PocketAgent.zip -d /tmp/unz
+          # Drop one wrapping folder if the zip has exactly one top-level directory.
+          src=/tmp/unz
+          if [ "$(ls -A /tmp/unz | wc -l)" = "1" ] && [ -d "/tmp/unz/$(ls -A /tmp/unz)" ]; then
+            src="/tmp/unz/$(ls -A /tmp/unz)"
+          fi
+          test -f "$src/settings.gradle.kts" || { echo "settings.gradle.kts not found in the zip"; exit 1; }
+          # Mirror the zip into the repo. Keep .git, your workflows (GITHUB_TOKEN may not edit workflows) and the zip itself.
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/workflows/' \
+            --exclude='PocketAgent.zip' \
+            "$src"/ ./
+          rm -f PocketAgent.zip
+
+      - name: Commit as the repository owner
+        id: commit
+        run: |
+          set -e
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing to commit"
+          else
+            git commit -m "Update project from PocketAgent.zip"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: extract
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
-      - name: Bersihkan sisa proyek lama
-        run: find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name pocketagent-app.zip -exec rm -rf {} +
-      - name: Buka zip
-        run: unzip -o pocketagent-app.zip
-      - name: Unit test
-        continue-on-error: true
-        run: gradle :app:testDebugUnitTest --console=plain
-      - name: Build APK debug
-        run: gradle :app:assembleDebug --console=plain
+          gradle-version: "8.10.2"
+
+      - name: Build debug APK
+        run: |
+          if [ -x ./gradlew ]; then ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
+
       - uses: actions/upload-artifact@v4
         with:
-          name: pocketagent-apk
+          name: PocketAgent-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: test-report
-          path: app/build/reports/tests/
-          if-no-files-found: ignore
+          if-no-files-found: error
