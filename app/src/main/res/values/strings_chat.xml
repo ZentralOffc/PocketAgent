@@ -89,4 +89,8 @@
     <string name="chat_time_min">%1$d min ago</string>
     <string name="chat_time_hour">%1$d h ago</string>
     <string name="chat_time_yesterday">Yesterday</string>
+    <string name="chat_empty_reply">Agent finished without an answer. Tap retry to run it again.</string>
+    <string name="chat_action_copy">Copy</string>
+    <string name="chat_action_retry">Retry</string>
+    <string name="chat_action_edit">Edit message</string>
 </resources>

@@ -232,18 +232,44 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         )
     }.also { loop = it }
 
-    fun send() {
-        val text = input.trim()
-        if ((text.isEmpty() && attachments.isEmpty()) || waiting) return
+    /** Runs the last user message again, dropping everything the agent did after it. */
+    fun retry() {
+        if (waiting) return
+        val i = items.indexOfLast { it is ChatItem.User }
+        if (i < 0) return
+        val u = items[i] as ChatItem.User
+        while (items.size > i) items.removeAt(items.lastIndex)
+        send(resend = u)
+    }
+
+    /** Puts a sent message back in the composer so its text can be changed. Later messages are dropped. */
+    fun edit(item: ChatItem.User) {
+        if (waiting) return
+        val i = items.indexOfFirst { it === item }
+        if (i < 0) return
+        while (items.size > i) items.removeAt(items.lastIndex)
+        input = item.text
+        attachments.clear()
+        loop = null
+        persist()
+    }
+
+    fun send(resend: ChatItem.User? = null) {
+        val text = resend?.text ?: input.trim()
+        if (waiting || (resend == null && text.isEmpty() && attachments.isEmpty())) return
         val p = planner ?: return
         val e = executor ?: return
-        val picked = attachments.toList()
+        val picked = if (resend == null) attachments.toList() else emptyList()
         val runId = currentId ?: g.chats.newId().also { currentId = it; g.activeChatId = it }
         waiting = true
         uploadError = null
         job = viewModelScope.launch {
             try {
-                val files = if (picked.isEmpty()) emptyList() else upload(picked) ?: return@launch
+                val files = when {
+                    resend != null -> resend.files
+                    picked.isEmpty() -> emptyList()
+                    else -> upload(picked) ?: return@launch
+                }
                 val history = items.mapNotNull {
                     when (it) {
                         is ChatItem.User -> ChatMessage(ChatMessage.Role.User, it.modelText())
@@ -253,8 +279,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 val sent = ChatItem.User(text, files)
                 items += sent
-                input = ""
-                attachments.clear()
+                if (resend == null) { input = ""; attachments.clear() }
                 if (title.isBlank()) title = (text.ifBlank { files.firstOrNull()?.name.orEmpty() }).lineSequence().first().take(40)
                 persist()
 
@@ -290,6 +315,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                         AgentEvent.Done -> {}
                     }
                 }
+                // A run that ends on a tool step or a hidden tool call would otherwise leave the chat silent.
+                if (currentId == runId && items.lastOrNull() !is ChatItem.Agent) items += ChatItem.Agent(s(R.string.chat_empty_reply))
             } finally {
                 if (currentId == runId) {
                     waiting = false

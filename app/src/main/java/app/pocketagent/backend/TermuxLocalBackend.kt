@@ -36,7 +36,9 @@ class TermuxLocalBackend(private val ctx: Context) : ExecutionBackend {
         if (!TermuxHealth.permissionGranted(ctx)) return failed("Izin RUN_COMMAND belum diberikan")
 
         val action = "app.pocketagent.TERMUX_RESULT." + UUID.randomUUID()
-        val result = withTimeoutOrNull(timeoutMs) {
+        // Termux can need many seconds to wake up after being idle, so short timeouts only cause false failures.
+        val limit = maxOf(timeoutMs, 60_000L)
+        val result = withTimeoutOrNull(limit) {
             suspendCancellableCoroutine<ExecResult> { cont ->
                 val receiver = object : BroadcastReceiver() {
                     override fun onReceive(c: Context, i: Intent) {
@@ -69,7 +71,7 @@ class TermuxLocalBackend(private val ctx: Context) : ExecutionBackend {
                 }
             }
         }
-        return result ?: failed("Waktu habis setelah ${timeoutMs / 1000} detik")
+        return result ?: failed("Waktu habis setelah ${limit / 1000} detik. Buka Termux sekali lalu coba lagi.")
     }
 
     override suspend fun readFile(path: String): String {

@@ -4,7 +4,8 @@ import org.json.JSONObject
 
 /** Extracts the first <tool_call>{json}</tool_call> block from model text. */
 object XmlToolParser {
-    private val block = Regex("<tool_call>\\s*(\\{.*?\\})\\s*</tool_call>", RegexOption.DOT_MATCHES_ALL)
+    private val block = Regex("<\\s*[｜|]?\\s*tool_call\\s*>\\s*(\\{.*?\\})\\s*<\\s*/\\s*[｜|]?\\s*tool_call\\s*>", RegexOption.DOT_MATCHES_ALL)
+    private val toolCallStart = Regex("<\\s*[｜|]?\\s*tool_call")
 
     data class Parsed(val call: ToolCall?, val textBefore: String, val error: String? = null)
 
@@ -16,7 +17,7 @@ object XmlToolParser {
 
     /** Text up to the first tool markup of either style. Used by the chat to hide half-streamed calls. */
     fun visiblePart(t: String): String {
-        val a = t.indexOf("<tool_call")
+        val a = toolCallStart.find(t)?.range?.first ?: -1
         val b = dsmlStart.find(t)?.range?.first ?: -1
         val cut = listOf(a, b).filter { it >= 0 }.minOrNull()
         return (if (cut != null) t.substring(0, cut) else t.replace(Regex("<[t｜|\\s]?[a-zA-Z_｜|\\s]*$"), "")).trim()

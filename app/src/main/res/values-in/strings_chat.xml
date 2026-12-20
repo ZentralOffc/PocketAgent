@@ -89,4 +89,8 @@
     <string name="chat_time_min">%1$d mnt lalu</string>
     <string name="chat_time_hour">%1$d jam lalu</string>
     <string name="chat_time_yesterday">Kemarin</string>
+    <string name="chat_empty_reply">Agent selesai tanpa jawaban. Ketuk ulangi untuk menjalankan lagi.</string>
+    <string name="chat_action_copy">Salin</string>
+    <string name="chat_action_retry">Ulangi</string>
+    <string name="chat_action_edit">Ubah pesan</string>
 </resources>

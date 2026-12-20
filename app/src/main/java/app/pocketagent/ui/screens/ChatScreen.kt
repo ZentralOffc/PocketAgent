@@ -37,6 +37,12 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import app.pocketagent.ui.components.IconBtn
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.Add
@@ -230,9 +236,13 @@ private fun MessageList(vm: ChatViewModel) {
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        val lastAgent = vm.items.lastOrNull { it is ChatItem.Agent }
         itemsIndexed(blocks) { _, b ->
             when (b) {
-                is Block.One -> ItemView(b.item)
+                is Block.One -> ItemView(
+                    b.item, busy = vm.waiting, canRetry = b.item === lastAgent,
+                    onRetry = vm::retry, onEdit = { (b.item as? ChatItem.User)?.let(vm::edit) },
+                )
                 is Block.Steps -> StepsCard(b.steps)
             }
         }
@@ -273,9 +283,10 @@ private fun EmptyChat(workspace: String, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun ItemView(item: ChatItem) {
+private fun ItemView(item: ChatItem, busy: Boolean, canRetry: Boolean, onRetry: () -> Unit, onEdit: () -> Unit) {
+    val clipboard = LocalClipboardManager.current
     when (item) {
-        is ChatItem.User -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+        is ChatItem.User -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
             Column(
                 Modifier.widthIn(max = 300.dp)
                     .clip(RoundedCornerShape(18.dp, 18.dp, 6.dp, 18.dp)).background(Pa.c.tint)
@@ -290,8 +301,18 @@ private fun ItemView(item: ChatItem) {
                 }
                 if (item.text.isNotBlank()) Text(item.text, color = Pa.c.ink, fontSize = 15.sp, lineHeight = 22.sp)
             }
+            Row {
+                IconBtn(Icons.Outlined.ContentCopy, stringResource(R.string.chat_action_copy), { clipboard.setText(AnnotatedString(item.text)) }, tint = Pa.c.mute)
+                if (!busy) IconBtn(Icons.Outlined.Edit, stringResource(R.string.chat_action_edit), onEdit, tint = Pa.c.mute)
+            }
         }
-        is ChatItem.Agent -> Text(item.text, color = Pa.c.ink, fontSize = 15.sp, lineHeight = 23.sp, modifier = Modifier.fillMaxWidth())
+        is ChatItem.Agent -> Column(Modifier.fillMaxWidth()) {
+            Text(item.text, color = Pa.c.ink, fontSize = 15.sp, lineHeight = 23.sp, modifier = Modifier.fillMaxWidth())
+            Row {
+                IconBtn(Icons.Outlined.ContentCopy, stringResource(R.string.chat_action_copy), { clipboard.setText(AnnotatedString(item.text)) }, tint = Pa.c.mute)
+                if (canRetry && !busy) IconBtn(Icons.Outlined.Refresh, stringResource(R.string.chat_action_retry), onRetry, tint = Pa.c.mute)
+            }
+        }
         is ChatItem.Diff -> DiffCard(item)
         is ChatItem.Step -> StepsCard(listOf(item))
         is ChatItem.Approval -> ApprovalCard(item, {}, {})
