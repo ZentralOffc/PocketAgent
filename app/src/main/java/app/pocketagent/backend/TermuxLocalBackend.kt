@@ -90,6 +90,7 @@ class TermuxLocalBackend(private val ctx: Context) : ExecutionBackend {
         val out = b.getString("stdout").orEmpty()
         val err = b.getString("stderr").orEmpty()
         val termuxErr = b.getInt("err", -1)
+        val hasCode = b.containsKey("exitCode")
         val code = b.getInt("exitCode", -1)
         val tooLong = out.length > maxChars || err.length > maxChars
         return ExecResult(
@@ -98,7 +99,11 @@ class TermuxLocalBackend(private val ctx: Context) : ExecutionBackend {
             exitCode = code,
             truncated = tooLong,
             // Termux uses err=-1 (unset) / 0 for success and other values for launch failures.
-            error = if (termuxErr > 0) b.getString("errmsg") ?: "Termux error $termuxErr" else null,
+            error = when {
+                termuxErr > 0 -> b.getString("errmsg") ?: "Termux error $termuxErr"
+                !hasCode -> "Termux tidak mengirim exit code (err=$termuxErr, errmsg=${b.getString("errmsg")}, keys=${b.keySet().joinToString()})"
+                else -> null
+            },
         )
     }
 

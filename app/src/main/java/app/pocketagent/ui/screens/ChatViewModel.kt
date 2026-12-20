@@ -280,7 +280,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                         is AgentEvent.ToolFinished -> items += ChatItem.Step(
                             if (ev.result.ok) s(R.string.chat_step_done, describe(ev.call))
                             else s(R.string.chat_step_failed, describe(ev.call)) + ". " +
-                                ev.result.output.lineSequence().firstOrNull { it.isNotBlank() }.orEmpty(),
+                                ev.result.output.lineSequence().filter { it.isNotBlank() }.take(3).joinToString(" ").take(300),
                             ev.result.ok,
                         )
                         is AgentEvent.Denied -> items += ChatItem.Step(s(R.string.chat_step_denied, describe(ev.call)), false)

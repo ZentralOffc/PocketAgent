@@ -11,6 +11,8 @@ import kotlinx.coroutines.delay
  */
 class GithubAuth(private val backend: ExecutionBackend) {
     private val log = "~/.pocketagent/gh.log"
+    /** Why the last begin() could not start gh. */
+    var startError: String? = null
 
     suspend fun ghInstalled(): Boolean = backend.run("command -v gh", "~", 10_000).ok
 
@@ -25,13 +27,13 @@ class GithubAuth(private val backend: ExecutionBackend) {
 
     /** Starts the flow and returns the 8-character code (XXXX-XXXX) once gh prints it. */
     suspend fun begin(): String? {
-        // Detach fully (setsid when present) so Termux does not kill gh when this command returns.
+        // The background job must not keep Termux's stdout pipe open, or Termux waits for it and the call times out.
+        // So: only the final command is backgrounded, with every fd redirected, inside a throwaway subshell.
         val cmd = "mkdir -p ~/.pocketagent && rm -f $log && " +
-            "(command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock || true) && " +
-            "S=\$(command -v setsid || true) && " +
-            "GIT_TERMINAL_PROMPT=0 BROWSER=true \$S nohup sh -c '(echo; sleep 900) | gh auth login --web -h github.com -p https' " +
-            "> $log 2>&1 < /dev/null & echo started"
-        if (!backend.run(cmd, "~", 15_000).ok) return null
+            "( GIT_TERMINAL_PROMPT=0 BROWSER=true nohup sh -c '(echo; sleep 900) | gh auth login --web -h github.com -p https' " +
+            "> $log 2>&1 < /dev/null & ) ; echo started"
+        val started = backend.run(cmd, "~", 20_000)
+        if (!started.ok) { startError = started.error ?: started.stderr.trim().ifBlank { "exit ${started.exitCode}" }; return null }
         repeat(30) {
             delay(1_000)
             val out = backend.run("cat $log", "~", 8_000).stdout
@@ -42,7 +44,7 @@ class GithubAuth(private val backend: ExecutionBackend) {
 
     /** Last lines gh wrote, for showing why the login failed. */
     suspend fun lastLog(): String =
-        backend.run("tail -n 12 $log 2>/dev/null", "~", 8_000).stdout.trim().take(600)
+        (startError?.let { "$it\n" }.orEmpty() + backend.run("tail -n 12 $log 2>/dev/null", "~", 8_000).stdout.trim()).trim().take(700)
 
     /** Polls until the user finished in the browser. Returns the login or null on timeout. */
     suspend fun awaitLogin(timeoutMs: Long = 300_000): String? {

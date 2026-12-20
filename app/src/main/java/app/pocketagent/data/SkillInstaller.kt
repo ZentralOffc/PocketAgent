@@ -26,7 +26,8 @@ class SkillInstallException(val code: SkillErr, val detail: String? = null) : Ex
  */
 object SkillInstaller {
     const val MAX_BYTES = 50L * 1024 * 1024
-    private const val MAX_ENTRIES = 500
+    private const val MAX_ENTRIES = 2000
+    private const val MAX_SKILLS = 40
     private const val MAX_TEXT_FILE = 1L * 1024 * 1024 // a raw SKILL.md link
     private const val INLINE_WRITE_LIMIT = 24 * 1024
 
@@ -36,7 +37,7 @@ object SkillInstaller {
         return fromBytes(bytes, backend)
     }
 
-    /** [bytes] is a zip or a plain SKILL.md. */
+    /** [bytes] is a zip or a plain SKILL.md. Returns the installed names (a repo can hold many skills). */
     suspend fun fromBytes(bytes: ByteArray, backend: ExecutionBackend): String {
         val files: Map<String, ByteArray> = withContext(Dispatchers.IO) {
             if (isZip(bytes)) stripWrapper(unzip(bytes))
@@ -45,10 +46,35 @@ object SkillInstaller {
                 mapOf("SKILL.md" to bytes)
             }
         }
+        // Every folder that holds a SKILL.md is one skill. A single skill at the root is the common case.
+        val roots = files.keys.filter { it == "SKILL.md" || it.endsWith("/SKILL.md") }
+            .map { it.removeSuffix("SKILL.md").trimEnd('/') }
+            // Skip skills nested inside another skill's folder (their assets), keep the outermost.
+            .let { all -> all.filter { r -> all.none { o -> o != r && (o.isEmpty() || r.startsWith("$o/")) } } }
+            .sorted()
+        if (roots.isEmpty()) throw SkillInstallException(SkillErr.NoSkillMd)
+        if (roots.size > MAX_SKILLS) throw SkillInstallException(SkillErr.TooManyFiles)
+        val installed = ArrayList<String>()
+        var firstError: SkillInstallException? = null
+        for (root in roots) {
+            val prefix = if (root.isEmpty()) "" else "$root/"
+            val sub = files.filterKeys { it.startsWith(prefix) }.mapKeys { it.key.removePrefix(prefix) }
+            try {
+                installed += installOne(sub, backend)
+            } catch (e: SkillInstallException) {
+                // One bad skill in a repo must not block the others, unless nothing installs.
+                if (roots.size == 1) throw e
+                if (firstError == null) firstError = e
+            }
+        }
+        if (installed.isEmpty()) throw firstError ?: SkillInstallException(SkillErr.NoSkillMd)
+        return installed.joinToString(", ")
+    }
+
+    private suspend fun installOne(files: Map<String, ByteArray>, backend: ExecutionBackend): String {
         val skillMd = files["SKILL.md"] ?: throw SkillInstallException(SkillErr.NoSkillMd)
         val head = SkillLoader.parseHeader(String(skillMd, Charsets.UTF_8), "") ?: throw SkillInstallException(SkillErr.NoName)
         if (head.name.isBlank()) throw SkillInstallException(SkillErr.NoName)
-        if (head.description.isBlank()) throw SkillInstallException(SkillErr.NoDescription)
         val folder = sanitize(head.name)
         if (folder.isEmpty()) throw SkillInstallException(SkillErr.NoName, head.name)
         write(folder, files, backend)

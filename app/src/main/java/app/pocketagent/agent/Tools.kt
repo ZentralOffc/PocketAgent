@@ -50,6 +50,8 @@ Tool:
 - load_skill {skill_name}
 - git_commit_and_push {message, push}
 
+Lingkungan kerja biasanya Termux di Android: tidak ada sudo, paket dipasang dengan `pkg install -y <nama>` (mis. unzip, git, nodejs, python). Kalau perintah tidak ditemukan, pasang paketnya lalu ulangi.
+
 Hasil tool akan dikirim kembali sebagai <tool_result>. Jangan menebak isi berkas: baca dulu.
 Kalau tidak perlu tool lagi, jawab pengguna dengan teks biasa tanpa <tool_call>.
 

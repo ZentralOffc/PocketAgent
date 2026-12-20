@@ -49,7 +49,17 @@ class SkillLoader(private val backend: ExecutionBackend, private val projectRoot
                 val i = it.indexOf(':'); if (i < 0) null else it.substring(0, i).trim() to it.substring(i + 1).trim().trim('"')
             }.toMap()
             val name = kv["name"] ?: return null
-            return Skill(name, kv["trigger"] ?: "/$name", kv["description"].orEmpty(), path)
+            var desc = kv["description"].orEmpty()
+            // YAML block style: `description: >` or `description:` followed by indented lines.
+            if (desc.isEmpty() || desc in setOf(">", "|", ">-", "|-", ">+", "|+")) {
+                val front = lines.subList(1, end + 1)
+                val at = front.indexOfFirst { it.trimStart().startsWith("description:") }
+                if (at >= 0) {
+                    desc = front.drop(at + 1).takeWhile { it.startsWith(" ") || it.startsWith("\t") || it.isBlank() }
+                        .joinToString(" ") { it.trim() }.trim()
+                }
+            }
+            return Skill(name, kv["trigger"] ?: "/$name", desc, path)
         }
     }
 }
